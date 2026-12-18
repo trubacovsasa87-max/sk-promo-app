@@ -122,6 +122,9 @@ const tg = window.Telegram.WebApp;
 tg.ready();
 
 const user = tg.initDataUnsafe?.user;
+const visits = Number(localStorage.getItem("sk_visits") || 0) + 1;
+localStorage.setItem("sk_visits", visits);
+document.getElementById("visits-count").textContent = visits;
 
 if (user) {
   document.getElementById("user-name").textContent = user.first_name;
@@ -139,6 +142,11 @@ if (user) {
   <p>Имя: <span id="user-name">Загрузка...</span></p>
   <p>Telegram ID: <span id="user-id">—</span></p>
   <p>Статус: <span id="user-status">Открыто в Telegram</span></p>
+<hr>
+<h2>📊 Статистика</h2>
+<p>Промокодов получено: <span id="codes-count">0</span></p>
+<p>Избранное: <span id="favorites-count">0</span></p>
+<p>Посещений Mini App: <span id="visits-count">0</span></p>
 </section>
 </body>
 </html>
