@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SK PROMO</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 * { box-sizing: border-box; }
 body {
@@ -116,7 +117,28 @@ async function loadCodes() {
 }
 
 loadCodes();
-</script>
+window.addEventListener("load", () => {
+const tg = window.Telegram.WebApp;
+tg.ready();
 
+const user = tg.initDataUnsafe?.user;
+
+if (user) {
+  document.getElementById("user-name").textContent = user.first_name;
+  document.getElementById("user-id").textContent = user.id;
+  document.getElementById("user-status").textContent = "Подключён 💜";
+} else {
+  document.getElementById("user-name").textContent = "Открой через Telegram";
+  document.getElementById("user-status").textContent = "Не подключён";
+}
+});
+
+</script>
+<section class="card" id="profile">
+  <h2>👤 Мой профиль</h2>
+  <p>Имя: <span id="user-name">Загрузка...</span></p>
+  <p>Telegram ID: <span id="user-id">—</span></p>
+  <p>Статус: <span id="user-status">Открыто в Telegram</span></p>
+</section>
 </body>
 </html>
