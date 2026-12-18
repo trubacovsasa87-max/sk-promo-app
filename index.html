@@ -13,10 +13,7 @@ body {
   font-family: Arial, sans-serif;
   padding: 24px;
 }
-header {
-  text-align: center;
-  padding: 28px 10px;
-}
+header { text-align: center; padding: 28px 10px; }
 h1 {
   color: #b66cff;
   font-size: 34px;
@@ -56,6 +53,7 @@ footer {
 </style>
 </head>
 <body>
+
 <header>
   <h1>SK PROMO</h1>
   <p class="subtitle">StandKnife Promocode</p>
@@ -64,8 +62,7 @@ footer {
 
 <div class="card">
   <h2>Промокоды</h2>
-  <p>Здесь будут появляться новые промокоды.</p>
-  <div class="code">Пока промокодов нет</div>
+  <div id="codes">Загрузка промокодов...</div>
 </div>
 
 <div class="card">
@@ -77,5 +74,49 @@ footer {
 </div>
 
 <footer>SK PROMO • 2026–2027</footer>
+
+<script>
+async function loadCodes() {
+  const box = document.getElementById("codes");
+
+  try {
+    const response = await fetch("promocodes.json?t=" + Date.now());
+    if (!response.ok) throw new Error("Ошибка загрузки");
+
+    const codes = await response.json();
+
+    if (!codes.length) {
+      box.textContent = "Пока промокодов нет";
+      return;
+    }
+
+    box.innerHTML = "";
+
+    codes.forEach(code => {
+      const item = document.createElement("div");
+      item.className = "code";
+
+      const name = document.createElement("p");
+      name.textContent = code;
+
+      const button = document.createElement("button");
+      button.textContent = "Копировать";
+      button.onclick = async () => {
+        await navigator.clipboard.writeText(code);
+        button.textContent = "Скопировано 💜";
+      };
+
+      item.append(name, button);
+      box.appendChild(item);
+    });
+
+  } catch (error) {
+    box.textContent = "Не удалось загрузить промокоды.";
+  }
+}
+
+loadCodes();
+</script>
+
 </body>
 </html>
