@@ -121,6 +121,7 @@ window.addEventListener("load", () => {
 const tg = window.Telegram.WebApp;
 tg.ready();
 
+const initData = tg.initData; 
 const user = tg.initDataUnsafe?.user;
 const visits = Number(localStorage.getItem("sk_visits") || 0) + 1;
 localStorage.setItem("sk_visits", visits);
